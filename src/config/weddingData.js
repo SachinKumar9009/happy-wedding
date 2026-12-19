@@ -161,14 +161,20 @@ export const weddingData = {
     messageOdia:
       "ଆମ ପିତାମାତା ଓ ବଡ଼ମାନଙ୍କ ଆଶୀର୍ବାଦରେ ଆମେ ଆପଣଙ୍କୁ ଏହି ଶୁଭ ଅବସରରେ ସାମିଲ ହେବାକୁ ନିମନ୍ତ୍ରଣ କରୁଛୁ।",
     children:
-      "Waiting eagerly: Mohit, Rohan, Basu, Riya & The Entire Pandey Family",
+      "Waiting eagerly: Mohit, Rohan, Basu, Riya & The Entire Pradhan Family",
   },
 
   // Site Meta
   meta: {
-    title: "Rahul & Priya Wedding | 23 July 2027",
+    title: "Happy & Demo Wedding | 23 July 2027",
     description:
-      "You are cordially invited to the wedding of Rahul Pandey and Priya Pandey on 23 July 2027.",
+      "You are cordially invited to the wedding of Happy Pradhan and Demo Pradhan on 23 July 2027.",
+  },
+
+  // Video invitation: place the MP4 file in public/videos/ with this filename.
+  video: {
+    src: "/videos/wedding-invitation.mp4",
+    poster: "/images/venue.jpg",
   },
 
   // Music (we will add the actual file later)

@@ -143,3 +143,171 @@
       #FAF4E8;
   }
 }
+/* Optional invitation theme presets. The original Patachitra theme remains the default. */
+html[data-wedding-theme="rose"] body {
+  background-color: #fff0ed;
+  background-image:
+    radial-gradient(circle at 14% 8%, rgba(190, 104, 112, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 88% 16%, rgba(214, 166, 143, 0.14) 0%, transparent 38%),
+    linear-gradient(180deg, #fff0ed 0%, #fffaf7 52%, #f6e2dc 100%);
+}
+
+html[data-wedding-theme="sage"] body {
+  background-color: #edf1e8;
+  background-image:
+    radial-gradient(circle at 14% 8%, rgba(91, 119, 91, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 88% 16%, rgba(198, 151, 63, 0.12) 0%, transparent 38%),
+    linear-gradient(180deg, #edf1e8 0%, #fbfcf7 52%, #e4eadf 100%);
+}
+
+/* A subtle theme wash also tints the existing hard-coded Patachitra section surfaces. */
+html[data-wedding-theme="rose"] #root::after,
+html[data-wedding-theme="sage"] #root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.10;
+}
+html[data-wedding-theme="rose"] #root::after { background: #e9a9a4; }
+html[data-wedding-theme="sage"] #root::after { background: #a9bd9c; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Distinct invitation palettes. These remap the existing design colours rather
+   than placing a translucent colour wash over the whole page and its photos. */
+html[data-wedding-theme="royal"] body {
+  background-color: #F0F4FA;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(92, 133, 184, .19) 0%, transparent 40%),
+    radial-gradient(circle at 88% 16%, rgba(169, 190, 216, .22) 0%, transparent 38%),
+    linear-gradient(180deg, #F0F4FA 0%, #FCFDFE 54%, #DDE7F2 100%);
+  color: #1D2D43;
+}
+html[data-wedding-theme="emerald"] body {
+  background-color: #F1F4E9;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(72, 119, 91, .17) 0%, transparent 40%),
+    radial-gradient(circle at 88% 16%, rgba(199, 169, 107, .19) 0%, transparent 38%),
+    linear-gradient(180deg, #F1F4E9 0%, #FCFDF8 54%, #E0E8D9 100%);
+  color: #263B31;
+}
+html[data-wedding-theme="lavender"] body {
+  background-color: #F5F0F8;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(135, 98, 160, .17) 0%, transparent 40%),
+    radial-gradient(circle at 88% 16%, rgba(185, 154, 203, .22) 0%, transparent 38%),
+    linear-gradient(180deg, #F5F0F8 0%, #FEFCFF 54%, #E9DFF0 100%);
+  color: #35283F;
+}
+html[data-wedding-theme="rose"] body {
+  background-color: #FFF0F1;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(190, 104, 125, .18) 0%, transparent 40%),
+    radial-gradient(circle at 88% 16%, rgba(214, 160, 160, .2) 0%, transparent 38%),
+    linear-gradient(180deg, #FFF0F1 0%, #FFFCFC 54%, #F4DFE3 100%);
+  color: #482B35;
+}
+
+/* Main page shell and ambient accents */
+html[data-wedding-theme="royal"] #root > div.min-h-screen { background-color: #F0F4FA !important; color: #1D2D43 !important; }
+html[data-wedding-theme="emerald"] #root > div.min-h-screen { background-color: #F1F4E9 !important; color: #263B31 !important; }
+html[data-wedding-theme="lavender"] #root > div.min-h-screen { background-color: #F5F0F8 !important; color: #35283F !important; }
+html[data-wedding-theme="rose"] #root > div.min-h-screen { background-color: #FFF0F1 !important; color: #482B35 !important; }
+
+/* Replace the most frequently used original palette colours throughout the
+   existing JSX utility classes. Images are deliberately not colour-filtered. */
+html[data-wedding-theme="royal"] #root [class*="text-[#7D1D2C]"],
+html[data-wedding-theme="royal"] #root [class*="text-[#B8332A]"],
+html[data-wedding-theme="royal"] #root h1,
+html[data-wedding-theme="royal"] #root h2,
+html[data-wedding-theme="royal"] #root h3 { color: #173B68 !important; }
+html[data-wedding-theme="royal"] #root [class*="text-[#1D4E4E]"],
+html[data-wedding-theme="royal"] #root [class*="text-[#2A1D1B]"] { color: #263D59 !important; }
+html[data-wedding-theme="royal"] #root [class*="text-[#C6973F]"],
+html[data-wedding-theme="royal"] #root [class*="text-[#A67B28]"] { color: #55779E !important; }
+html[data-wedding-theme="royal"] #root [class*="border-[#C6973F]"],
+html[data-wedding-theme="royal"] #root [class*="border-[#DFC89B]"],
+html[data-wedding-theme="royal"] #root [class*="border-[#7D1D2C]"] { border-color: #A9BED8 !important; }
+html[data-wedding-theme="royal"] #root [class*="bg-[#7D1D2C]"],
+html[data-wedding-theme="royal"] #root [class*="bg-[#B8332A]"] { background-color: #244B7B !important; }
+html[data-wedding-theme="royal"] #root [class*="bg-[#C6973F]"] { background-color: #A9BED8 !important; }
+html[data-wedding-theme="royal"] #root [class*="bg-[#FAF4E8]"],
+html[data-wedding-theme="royal"] #root [class*="bg-[#FFFDF8]"],
+html[data-wedding-theme="royal"] #root [class*="bg-[#F2E6D0]"] { background-color: #F0F4FA !important; }
+
+html[data-wedding-theme="emerald"] #root [class*="text-[#7D1D2C]"],
+html[data-wedding-theme="emerald"] #root [class*="text-[#B8332A]"],
+html[data-wedding-theme="emerald"] #root h1,
+html[data-wedding-theme="emerald"] #root h2,
+html[data-wedding-theme="emerald"] #root h3 { color: #245747 !important; }
+html[data-wedding-theme="emerald"] #root [class*="text-[#1D4E4E]"],
+html[data-wedding-theme="emerald"] #root [class*="text-[#2A1D1B]"] { color: #294337 !important; }
+html[data-wedding-theme="emerald"] #root [class*="text-[#C6973F]"],
+html[data-wedding-theme="emerald"] #root [class*="text-[#A67B28]"] { color: #98783D !important; }
+html[data-wedding-theme="emerald"] #root [class*="border-[#C6973F]"],
+html[data-wedding-theme="emerald"] #root [class*="border-[#DFC89B]"],
+html[data-wedding-theme="emerald"] #root [class*="border-[#7D1D2C]"] { border-color: #B8C8A9 !important; }
+html[data-wedding-theme="emerald"] #root [class*="bg-[#7D1D2C]"],
+html[data-wedding-theme="emerald"] #root [class*="bg-[#B8332A]"] { background-color: #245747 !important; }
+html[data-wedding-theme="emerald"] #root [class*="bg-[#C6973F]"] { background-color: #C7A96B !important; }
+html[data-wedding-theme="emerald"] #root [class*="bg-[#FAF4E8]"],
+html[data-wedding-theme="emerald"] #root [class*="bg-[#FFFDF8]"],
+html[data-wedding-theme="emerald"] #root [class*="bg-[#F2E6D0]"] { background-color: #F1F4E9 !important; }
+
+html[data-wedding-theme="lavender"] #root [class*="text-[#7D1D2C]"],
+html[data-wedding-theme="lavender"] #root [class*="text-[#B8332A]"],
+html[data-wedding-theme="lavender"] #root h1,
+html[data-wedding-theme="lavender"] #root h2,
+html[data-wedding-theme="lavender"] #root h3 { color: #593B70 !important; }
+html[data-wedding-theme="lavender"] #root [class*="text-[#1D4E4E]"],
+html[data-wedding-theme="lavender"] #root [class*="text-[#2A1D1B]"] { color: #43334F !important; }
+html[data-wedding-theme="lavender"] #root [class*="text-[#C6973F]"],
+html[data-wedding-theme="lavender"] #root [class*="text-[#A67B28]"] { color: #9270A8 !important; }
+html[data-wedding-theme="lavender"] #root [class*="border-[#C6973F]"],
+html[data-wedding-theme="lavender"] #root [class*="border-[#DFC89B]"],
+html[data-wedding-theme="lavender"] #root [class*="border-[#7D1D2C]"] { border-color: #C9B4D5 !important; }
+html[data-wedding-theme="lavender"] #root [class*="bg-[#7D1D2C]"],
+html[data-wedding-theme="lavender"] #root [class*="bg-[#B8332A]"] { background-color: #593B70 !important; }
+html[data-wedding-theme="lavender"] #root [class*="bg-[#C6973F]"] { background-color: #B99ACB !important; }
+html[data-wedding-theme="lavender"] #root [class*="bg-[#FAF4E8]"],
+html[data-wedding-theme="lavender"] #root [class*="bg-[#FFFDF8]"],
+html[data-wedding-theme="lavender"] #root [class*="bg-[#F2E6D0]"] { background-color: #F5F0F8 !important; }
+
+html[data-wedding-theme="rose"] #root [class*="text-[#7D1D2C]"],
+html[data-wedding-theme="rose"] #root [class*="text-[#B8332A]"],
+html[data-wedding-theme="rose"] #root h1,
+html[data-wedding-theme="rose"] #root h2,
+html[data-wedding-theme="rose"] #root h3 { color: #963D58 !important; }
+html[data-wedding-theme="rose"] #root [class*="text-[#1D4E4E]"],
+html[data-wedding-theme="rose"] #root [class*="text-[#2A1D1B]"] { color: #50313A !important; }
+html[data-wedding-theme="rose"] #root [class*="text-[#C6973F]"],
+html[data-wedding-theme="rose"] #root [class*="text-[#A67B28]"] { color: #A66A70 !important; }
+html[data-wedding-theme="rose"] #root [class*="border-[#C6973F]"],
+html[data-wedding-theme="rose"] #root [class*="border-[#DFC89B]"],
+html[data-wedding-theme="rose"] #root [class*="border-[#7D1D2C]"] { border-color: #D6A0A0 !important; }
+html[data-wedding-theme="rose"] #root [class*="bg-[#7D1D2C]"],
+html[data-wedding-theme="rose"] #root [class*="bg-[#B8332A]"] { background-color: #963D58 !important; }
+html[data-wedding-theme="rose"] #root [class*="bg-[#C6973F]"] { background-color: #D6A0A0 !important; }
+html[data-wedding-theme="rose"] #root [class*="bg-[#FAF4E8]"],
+html[data-wedding-theme="rose"] #root [class*="bg-[#FFFDF8]"],
+html[data-wedding-theme="rose"] #root [class*="bg-[#F2E6D0]"] { background-color: #FFF0F1 !important; }
+
+/* The old translucent overlay made theme changes look like a faded filter.
+   Keep photographs natural and let the actual palette rules do the work. */
+html[data-wedding-theme="rose"] #root::after,
+html[data-wedding-theme="sage"] #root::after,
+html[data-wedding-theme="royal"] #root::after,
+html[data-wedding-theme="emerald"] #root::after,
+html[data-wedding-theme="lavender"] #root::after { content: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-wedding-theme] body,
+  html[data-wedding-theme] #root > div.min-h-screen {
+    transition: background-color 350ms ease, color 350ms ease;
+  }
+}

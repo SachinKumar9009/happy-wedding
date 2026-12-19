@@ -12,6 +12,12 @@ import Gallery from "./components/Gallery";
 import FamilySection from "./components/FamilySection";
 import MusicPlayer from "./components/MusicPlayer";
 import Footer from "./components/Footer";
+import CalendarSection from "./components/CalendarSection";
+import VideoInvitation from "./components/VideoInvitation";
+import WishesWall from "./components/WishesWall";
+import ThemeSwitcher from "./components/ThemeSwitcher";
+import ReadingProgress from "./components/ReadingProgress";
+import WeddingDayCelebration from "./components/WeddingDayCelebration";
 import { weddingData } from "./config/weddingData";
 
 const WhatsAppShareButton = () => {
@@ -103,21 +109,18 @@ function App() {
             />
 
             {/* Main Sections */}
+            <ReadingProgress />
             <main className="relative pt-17 sm:pt-20">
               <Hero />
-
               <Countdown />
-
               <CoupleSection />
-
               <EventsSection />
-
+              <CalendarSection />
+              <VideoInvitation />
               <VenueSection />
-
               <Gallery />
-
               <FamilySection />
-
+              <WishesWall />
             </main>
 
             <Footer />
@@ -130,6 +133,8 @@ function App() {
               isPlaying={isMusicPlaying}
               setIsPlaying={setIsMusicPlaying}
             />
+            <ThemeSwitcher />
+            <WeddingDayCelebration />
           </>
         )}
       </div>
