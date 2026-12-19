@@ -1,57 +1,30 @@
-/* @import "tailwindcss";
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background-color: #FFFaf0;
-  font-family: Arial, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-button {
-  cursor: pointer;
-} */
-
-
-
-
 @import "tailwindcss";
 
 @theme {
-  /* Primary Colors */
-  --color-pure-white: #FFFFFF;
-  --color-soft-ivory: #FFFCFA;
-  --color-light-lavender: #F4EFF8;
-  --color-pale-purple: #EDE5F3;
+  /* Primary Surfaces */
+  --color-temple-ivory: #FAF4E8;
+  --color-parchment: #F2E6D0;
+  --color-patachitra-cream: #FFFDF8;
 
-  /* Floral Colors */
-  --color-lavender: #A58AC5;
-  --color-soft-lilac: #C5B2DA;
-  --color-deep-purple: #70558F;
-  --color-blush-pink: #E8B8D0;
-  --color-soft-rose: #DCAAC3;
-
-  /* Decorative Colors */
-  --color-champagne-gold: #D5B66F;
-  --color-light-gold: #E9D7A5;
-  --color-soft-border: #E6D9EA;
+  /* Odia Editorial Accents */
+  --color-jagannath-crimson: #7D1D2C;
+  --color-sindoor-vermilion: #B8332A;
+  --color-temple-gold: #C6973F;
+  --color-antique-gold: #A67B28;
+  --color-palm-teal: #1D4E4E;
+  --color-soft-border: #DFC89B;
 
   /* Typography Colors */
-  --color-ink-primary: #51465B;
-  --color-ink-secondary: #82758A;
-  --color-ink-heading: #70558F;
-  --color-ink-gold: #B69A54;
+  --color-ink-primary: #2A1D1B;
+  --color-ink-secondary: #6C5A55;
+  --color-ink-heading: #7D1D2C;
+  --color-ink-gold: #9E7324;
 
-  /* Typography Families (Comic Sans) */
-  --font-serif: "Comic Sans MS", "Comic Sans", cursive;
-  --font-sans: "Comic Sans MS", "Comic Sans", cursive;
-  --font-script: "Comic Sans MS", "Comic Sans", cursive;
+  /* Typography Families */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-odia: "Noto Sans Oriya", "Plus Jakarta Sans", sans-serif;
+  --font-script: "Cormorant Garamond", Georgia, serif;
 }
 
 @layer base {
@@ -63,41 +36,44 @@ button {
 
   html {
     scroll-behavior: smooth;
-    background-color: #FFFCFA;
-    color: #51465B;
-    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    background-color: #FAF4E8;
+    color: #2A1D1B;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #FFFCFA;
-    color: #51465B;
-    font-family: "Comic Sans MS", "Comic Sans", cursive;
-    line-height: 1.65;
+    background-color: #FAF4E8;
+    color: #2A1D1B;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.7;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-image:
-      radial-gradient(circle at 12% 10%, rgba(165, 138, 197, 0.14) 0%, transparent 42%),
-      radial-gradient(circle at 88% 18%, rgba(232, 184, 208, 0.16) 0%, transparent 40%),
-      radial-gradient(circle at 50% 65%, rgba(237, 229, 243, 0.35) 0%, transparent 55%),
-      linear-gradient(180deg, #FFFCFA 0%, #FFFFFF 45%, #F4EFF8 100%);
+      radial-gradient(circle at 14% 8%, rgba(198, 151, 63, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 88% 16%, rgba(184, 51, 42, 0.08) 0%, transparent 38%),
+      radial-gradient(circle at 50% 72%, rgba(29, 78, 78, 0.06) 0%, transparent 55%),
+      linear-gradient(180deg, #FAF4E8 0%, #FFFDF8 52%, #F2E6D0 100%);
   }
 
   h1,
   h2,
   h3,
   h4,
-  .font-wedding-serif {
-    font-family: "Comic Sans MS", "Comic Sans", cursive;
-    color: #70558F;
+  .font-wedding-serif,
+  .font-wedding-script {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: #7D1D2C;
   }
 
-  .font-wedding-script {
-    font-family: "Comic Sans MS", "Comic Sans", cursive;
-    color: #70558F;
+  :lang(or),
+  [lang="or"],
+  .font-odia {
+    font-family: "Noto Sans Oriya", "Plus Jakarta Sans", sans-serif;
+    line-height: 1.85;
   }
 
   button,
@@ -114,19 +90,19 @@ button {
   }
 
   ::selection {
-    background-color: #EDE5F3;
-    color: #70558F;
+    background-color: #F2E6D0;
+    color: #7D1D2C;
   }
 }
 
 @layer components {
   .invitation-card-surface {
-    background: linear-gradient(165deg, #FFFFFF 0%, #FFFCFA 62%, #F4EFF8 100%);
-    border: 1px solid #E6D9EA;
+    background: linear-gradient(165deg, #FFFDF8 0%, #FAF4E8 64%, #F2E6D0 100%);
+    border: 1px solid #DFC89B;
     box-shadow:
-      0 18px 45px -18px rgba(112, 85, 143, 0.16),
-      0 4px 14px -4px rgba(213, 182, 111, 0.18),
-      inset 0 0 0 1px rgba(233, 215, 165, 0.45);
+      0 18px 45px -18px rgba(42, 29, 27, 0.2),
+      0 4px 14px -4px rgba(198, 151, 63, 0.22),
+      inset 0 0 0 1px rgba(125, 29, 44, 0.14);
   }
 
   .gold-hairline-divider {
@@ -134,26 +110,36 @@ button {
     background: linear-gradient(
       90deg,
       transparent 0%,
-      #E9D7A5 22%,
-      #D5B66F 50%,
-      #E9D7A5 78%,
+      #DFC89B 20%,
+      #C6973F 50%,
+      #DFC89B 80%,
       transparent 100%
     );
   }
 
   .gold-frame-ring {
-    border: 1px solid rgba(213, 182, 111, 0.65);
+    border: 1px solid rgba(198, 151, 63, 0.75);
     box-shadow:
-      0 0 0 5px rgba(255, 252, 250, 0.85),
-      0 0 0 6px rgba(233, 215, 165, 0.55),
-      0 14px 32px -12px rgba(112, 85, 143, 0.2);
+      0 0 0 4px #FFFDF8,
+      0 0 0 5.5px rgba(125, 29, 44, 0.28),
+      0 14px 32px -12px rgba(42, 29, 27, 0.22);
+  }
+
+  .patachitra-frame {
+    position: relative;
+    background: linear-gradient(180deg, #FFFDF8 0%, #FAF4E8 100%);
+    border: 1.5px solid #C6973F;
+    box-shadow:
+      inset 0 0 0 4px #FAF4E8,
+      inset 0 0 0 5.5px rgba(125, 29, 44, 0.34),
+      0 18px 40px -18px rgba(42, 29, 27, 0.22);
   }
 
   .floral-wash-panel {
     background:
-      radial-gradient(ellipse at top left, rgba(232, 184, 208, 0.22), transparent 55%),
-      radial-gradient(ellipse at top right, rgba(165, 138, 197, 0.2), transparent 55%),
-      radial-gradient(ellipse at bottom center, rgba(237, 229, 243, 0.5), transparent 65%),
-      #FFFCFA;
+      radial-gradient(ellipse at top left, rgba(198, 151, 63, 0.16), transparent 55%),
+      radial-gradient(ellipse at top right, rgba(184, 51, 42, 0.08), transparent 55%),
+      radial-gradient(ellipse at bottom center, rgba(29, 78, 78, 0.07), transparent 65%),
+      #FAF4E8;
   }
 }
